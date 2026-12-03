@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Coast Grand Prix</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="hud-chip" id="hud-lap">LAP 1/3</div>
+    <div class="hud-chip" id="hud-pos">POS 4/4</div>
+    <div class="hud-chip" id="hud-time">0:00.0</div>
+    <div class="hud-chip" id="hud-best">BEST --:--.-</div>
+    <div class="hud-speed"><span id="hud-speed">0</span><span class="unit">km/h</span></div>
+    <div id="hud-msg"></div>
+    <div id="hud-minimap"><canvas id="minimap" width="180" height="120"></canvas></div>
+  </div>
+
+  <div id="menu" class="overlay">
+    <h1>EMBER COAST<br><span>GRAND PRIX</span></h1>
+    <p class="tagline">Three laps around the cliffside circuit. Brake late, drift the hairpin, beat the pack.</p>
+    <div class="pick">
+      <div class="pick-label">YOUR CAR</div>
+      <div class="swatches">
+        <button class="swatch selected" data-color="#e63b2e" style="background:#e63b2e" aria-label="Ember red"></button>
+        <button class="swatch" data-color="#2e7de6" style="background:#2e7de6" aria-label="Ocean blue"></button>
+        <button class="swatch" data-color="#f2b705" style="background:#f2b705" aria-label="Sunset yellow"></button>
+      </div>
+    </div>
+    <div class="pick">
+      <div class="pick-label">RIVALS</div>
+      <div class="seg">
+        <button class="seg-btn selected" data-diff="rookie">ROOKIE</button>
+        <button class="seg-btn" data-diff="pro">PRO</button>
+      </div>
+    </div>
+    <button id="start-btn">START RACE</button>
+    <p class="keys">↑ / W accelerate &nbsp;·&nbsp; ↓ / S brake &nbsp;·&nbsp; ← → / A D steer &nbsp;·&nbsp; SPACE handbrake &nbsp;·&nbsp; R restart &nbsp;·&nbsp; M mute</p>
+  </div>
+
+  <div id="results" class="overlay hidden">
+    <h1 id="results-title">FINISH!</h1>
+    <p id="results-sub"></p>
+    <table id="standings"></table>
+    <button id="again-btn">RACE AGAIN</button>
+    <p class="keys">press R to race again</p>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
